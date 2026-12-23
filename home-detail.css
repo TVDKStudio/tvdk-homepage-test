@@ -1,0 +1,29 @@
+
+
+
+.page .deck blockquote{font:400 clamp(17px,1.6vw,20px)/1.6 "Sk-Modernist",Arial,sans-serif;letter-spacing:0;text-wrap:pretty}
+.deck>li{width:min(100%,600px)}
+
+
+.serve>div{padding-top:32px}
+.serve .icon{display:block;width:40px;height:40px;margin-bottom:24px;fill:none;stroke:var(--blue);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.page .serve p{max-width:24em;margin-top:12px;line-height:1.6;text-wrap:pretty}
+
+
+.track>li{position:relative}
+.did{margin:8px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.5;color:var(--grey)}
+.did li{display:inline-block;white-space:pre}.did li:not(:last-child)::after{content:" · "}
+@media(hover:hover) and (pointer:fine){
+  .did{position:absolute;inset:0 0 auto;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;margin:0;padding:24px;aspect-ratio:330/300;border-radius:20px;background:#171717cc;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font:400 26px/1.25 "The Seasons",Georgia,serif;opacity:0;pointer-events:none;transition:opacity .35s}
+  .did li{display:block}.did li:not(:last-child)::after{content:none}
+  .track>li:hover .did,.track:focus-visible .did{opacity:1}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .did li{transform:translateY(12px);transition:transform .5s cubic-bezier(.2,.7,.2,1) calc(var(--n)*50ms)}
+  .track>li:hover .did li,.track:focus-visible .did li{transform:none}
+}
+
+
+#contact::before{background-image:url(assets/blur/lilac.jpg)}
+#contact h2 span{white-space:nowrap}
+@media(max-width:640px){.page #contact h2{font-size:clamp(20px,6.8vw,44px);line-height:1.2}}

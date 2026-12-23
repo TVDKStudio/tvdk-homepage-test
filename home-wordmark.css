@@ -1,0 +1,5 @@
+
+.hero nav a:first-child{display:flex;align-items:center;height:54px}
+.hero nav a:first-child svg{height:17px}
+.hero h1{color:var(--blue)}
+@media(max-width:640px){.hero nav a:first-child{height:44px}.hero nav a:first-child svg{height:15px}}

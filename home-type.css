@@ -1,0 +1,17 @@
+
+:root{--large:clamp(17px,1.5vw,19px)}
+
+
+.page .track h3{margin-top:20px;font-size:var(--large);font-weight:400;line-height:1.4;color:var(--ink);text-wrap:pretty}
+.page .track h3+p{margin-top:8px;font-size:16px;font-weight:400;line-height:1.5;color:var(--grey)}
+
+.lead,#about>p,#about>.mute,#contact .big{font-size:var(--large)}
+.page .who span,.page footer,.badge{font-size:14px;line-height:1.4;letter-spacing:0}
+
+.page #contact p a:not(.main),.page footer a{color:inherit;text-underline-offset:4px}.page #contact p a:not(.main){text-decoration:underline}.page footer a{text-decoration:none}
+.page #contact p a:not(.main):hover,.page footer a:hover{color:var(--blue);text-decoration:underline}
+
+
+#contact::before{background-image:url(assets/blur/meadow.jpg)}
+
+.page .dots{display:none}
