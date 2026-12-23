@@ -1,6 +1,6 @@
 {
   const hero = document.getElementById('hero'), FADE = 190, GONE = 36, LIFT = 14;
-  const parts = [...hero.querySelectorAll('nav, .me, h1, .lead, .cta, .facts, .doodles .pen, .logos')]; let spots = null, raf = 0;
+  const parts = [...hero.querySelectorAll('nav, .me, h1, .lead, .cta, .facts, .doodles .pen, .view')]; let spots = null, raf = 0;
   const measure = () => { parts.forEach(e => { e.style.opacity = e.style.transform = ''; });
     spots = parts.map(e => { const r = e.getBoundingClientRect(), gone = Math.max(60, r.top + scrollY + r.height / 2 - GONE); return { e, gone, from: Math.max(0, gone - FADE), full: +getComputedStyle(e).opacity }; }); };
   const frame = () => { raf = 0; if (hero.querySelector('.sheet')) return void (raf = requestAnimationFrame(frame));
