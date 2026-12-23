@@ -65,3 +65,9 @@
   .result dl{grid-template-columns:minmax(0,1fr)}
   .page .next a{grid-template-columns:minmax(0,1fr) auto}.next .shot{grid-column:1/-1}
 }
+
+
+.shot.big{grid-column:1/-1;aspect-ratio:auto;padding:clamp(8px,3vw,40px) 0;border-radius:clamp(16px,2vw,28px)}
+.big .frame{position:relative;width:min(100%,520px);aspect-ratio:330/300;margin:0 auto;container-type:inline-size}
+.page .soon{grid-column:1/-1;margin:0;color:var(--grey)}
+.intro.short dl{display:block}

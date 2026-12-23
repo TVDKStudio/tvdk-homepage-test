@@ -108,3 +108,17 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
 
 
 .facts span{white-space:nowrap}
+
+
+#work .shot::after{content:"";position:absolute;right:12px;bottom:12px;z-index:2;width:44px;height:44px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23171717' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 4px 14px #0f1a3324;transition:background-color .25s}
+#work .track>li:is(:hover,:has(.open:focus-visible)) .shot::after{background-color:var(--blue);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E")}
+#work .track .did{position:static;display:block;aspect-ratio:auto;margin:10px 0 0;padding:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--grey);font:400 14px/1.5 "Sk-Modernist",Arial,sans-serif;opacity:.75} 
+#work .track .did li{display:inline-block;transform:none;transition:none}#work .track .did li:not(:last-child)::after{content:" · "}
+#work .track{overscroll-behavior-x:contain}#work .track.drag,#work .track.drag *{cursor:grabbing;user-select:none;-webkit-user-select:none}
+@media(prefers-reduced-motion:no-preference){
+  #work .shot>div,#work .shot::before{transition:scale .6s cubic-bezier(.2,.7,.2,1),translate 1.2s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*90ms + 120ms)}
+  #work .track>li:is(:hover,:has(.open:focus-visible)) .shot>div{scale:1.045}#work .track>li:is(:hover,:has(.open:focus-visible)) .shot::before{scale:1.08}
+}
+#work .gev>img:last-child{display:none} 
+#work .str>span{translate:calc(-50% - 22*var(--u))} 
+#work .track>li:has(.open:focus-visible) .open{color:var(--blue)}
