@@ -23,6 +23,12 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
 
 .say{padding-top:calc(20*var(--p))}
 
+
+.hero{isolation:isolate;--glow:#cadaf7}
+.glow{position:absolute;z-index:-1;inset:0;pointer-events:none;--down:linear-gradient(#000 30%,#000b 55%,#0004 80%,#0000);-webkit-mask:var(--down);mask:var(--down);
+  background:radial-gradient(120% 105% at 78% 0,var(--glow) 12%,color-mix(in srgb,var(--glow) 55%,#0000) 48%,#0000 92%)}
+.glow::after{content:"";position:absolute;inset:0;background:url(assets/grain.png) 0 0/100px;opacity:.4}
+@media(prefers-reduced-motion:no-preference){.play .glow{animation:glow 1.6s ease-out 2.2s both}}@keyframes glow{from{opacity:0}}
 .hero{--inside:16px;--between:clamp(36px,3.6vw,52px)}
 
 .d-conversation{--x:-489;--y:112}.d-card{--x:-501;--y:392}.d-controls{--x:502;--y:112}.d-click{--x:503}
@@ -92,13 +98,14 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
 
 
 .menu,.panel{display:none}
+.hero h1,.hero nav>a:not(:first-child):not(.btn){color:var(--ink)}.hero .facts{color:var(--grey)} 
 @media(max-width:640px){
   .hero{position:relative}
   .menu{display:flex;align-items:center;gap:10px;height:44px;margin:0 -8px 0 0;padding:0 8px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}
   .hero nav .menu svg{width:24px;height:16px}.menu path{transition:transform .25s;transform-origin:12px 8px}
   .menu[aria-expanded=true] path:first-child{transform:translateY(4px) rotate(45deg)}.menu[aria-expanded=true] path:last-child{transform:translateY(-4px) rotate(-45deg)}
   .panel.open{display:block;position:absolute;z-index:5;top:72px;left:var(--edge);right:var(--edge);padding:12px 24px;border-radius:24px;background:#fff;box-shadow:0 16px 40px #14248f29,0 0 0 1px #1717170f;animation:drop .25s cubic-bezier(.2,.8,.2,1)}
-  .panel a{display:block;padding:12px 0;color:var(--blue);font:400 28px/1.2 "Seasons Title",Georgia,serif;text-decoration:none}.panel a+a{border-top:1px solid #1717171a}
+  .panel a{display:block;padding:12px 0;color:var(--ink);font:400 28px/1.2 "Seasons Title",Georgia,serif;text-decoration:none}.panel a+a{border-top:1px solid #1717171a}
 }
 @keyframes drop{from{opacity:0;transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.panel.open{animation:none}.menu path{transition:none}}
