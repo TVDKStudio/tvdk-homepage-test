@@ -129,11 +129,11 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
 }
 
 
-.promise{--near:4px;--pair:18px;--apart:clamp(38px,3.6vw,48px)}
+.promise{--near:4px;--pair:36px;--apart:clamp(38px,3.6vw,48px)}
 .page .turns li{padding:var(--apart) 0}
 .page .turns .service{margin-bottom:var(--near)}
 .page .turns h3+p{margin-top:calc(var(--near)*2)}
-@media(min-width:761px){.promise{row-gap:var(--apart)}.page .turns .ask{margin-top:calc(24px + var(--near))}} 
+@media(min-width:761px){.promise{row-gap:var(--apart)}.page .turns .ask{align-self:center;margin:0;padding:0}.turns .long{top:calc(.67em - 8.5px)}.turns .tip{top:calc(.67em - 12.7px)}} 
 @media(max-width:760px){
   .page .turns li{gap:var(--pair)}
   .page .turns .ask{padding-top:0}.turns .long{top:calc(.67em - 8.5px)}.turns .tip{top:calc(.67em - 12.7px)} 
