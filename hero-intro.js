@@ -44,7 +44,7 @@ if (root.classList.contains('intro')) {
   const at = (p, [a, b], from = 0, to = 1) => { const l = b - a; return clamp((p - a - l * from) / (l * (to - from))); };
   let W = 0, H = 0, tall = 0, dpr = 1, wide = true, page = [], R = {}, M = [], unit = 1, lift0 = 0, tip = {}, navNow = 0;
   const head = $('h1'), main = $('.cta .btn'), see = $('.see'), lead = $('.lead'), facts = $('.facts'), logos = $('.logos'), view = $('.view'), nav = $('nav'), NAV = [...nav.querySelectorAll('a')];
-  const art = [...stage.querySelectorAll('.doodles .pen')].map(e => ({ e, paths: [...e.querySelectorAll('path')] })), moved = [head, main, see, lead, facts, logos, ...NAV];
+  const art = [...stage.querySelectorAll('.doodles .pen')].map(e => ({ e, paths: [...e.querySelectorAll('path')] })), moved = [head, main, see, lead, facts, logos, ...NAV], burger = $('.menu'); if (burger) moved.push(burger);
   function measure() {
     moved.forEach(e => e.style.transform = 'none');
     const o = stage.getBoundingClientRect(), rel = q => ({ x: q.left - o.left, y: q.top - o.top, w: q.width, h: q.height }), of = e => rel(e.getBoundingClientRect());
@@ -97,9 +97,10 @@ if (root.classList.contains('intro')) {
       ctx.restore();
     });
     const clean = 1 - clamp((snap - .9) / .1); if (clean > 0) { const q = R.head, w = q.w * zoom * .94, h = q.h * zoom * .74, cy = q.y + q.h / 2 + lift0 * (1 - snap); ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.globalAlpha = clean; ctx.shadowColor = '#000'; ctx.shadowBlur = 26 * dpr; for (let i = 0; i < 2; i++) { ctx.beginPath(); ctx.roundRect(W / 2 - w / 2, cy - h / 2, w, h, 20); ctx.fill(); } ctx.restore(); }
+    if (burger) burger.style.opacity = Math.max(navNow, io(at(p, S.menu, .7, 1)));
     NAV.forEach((e, i) => {
       const q = M[i]; if (!q.w) return; if (i === 0) { const k = Math.max(navNow, io(at(p, S.menu, .7, 1))); e.style.opacity = k ? 1 : 0; e.style.clipPath = k < 1 ? `inset(-20% ${(1 - k) * 100}% -20% 0)` : 'none'; return; }
-      const go = i === NAV.length - 1, [fx, fy, rot] = MENU[i - 1][wide ? 0 : 1], s = Math.max(navNow, io(at(p, S.menu, i * .07, .72 + i * .07))), l = 1 - s, sd = 1200 + i * 83, come = clamp(born * 2.2 - i * .16);
+      const go = e.matches('.btn'), [fx, fy, rot] = MENU[i - 1][wide ? 0 : 1], s = Math.max(navNow, io(at(p, S.menu, i * .07, .72 + i * .07))), l = 1 - s, sd = 1200 + i * 83, come = clamp(born * 2.2 - i * .16);
       const cx = q.x + q.w / 2, cy = q.y + q.h / 2, z = 1 + (wide ? 1.5 * unit - .72 : .16) * l, dx = (W / 2 + fx * W / 2 * spread - cx) * l + (Math.sin(t * .8 + i * 2.1) * 3 - px * 16) * l, dy = (H / 2 + 8 + fy * H / 2 - cy) * l + (Math.cos(t * .7 + i * 1.6) * 4 - py * 12) * l, r = (rot + Math.sin(t * .6 + i)) * l;
       const real = go ? Math.max(navNow, solid) : clamp((s - .88) / .12);
       e.style.transform = l ? `translate(${dx}px,${dy}px) rotate(${r}deg) scale(${z})` : 'none'; e.style.opacity = real;
