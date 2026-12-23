@@ -34,6 +34,9 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
 .d-conversation{--x:-489;--y:112}.d-card{--x:-501;--y:392}.d-controls{--x:502;--y:112}.d-click{--x:503}
 .hero .lead{margin-top:var(--inside)!important}.hero .cta{margin-top:var(--between)}.hero .facts{margin-top:var(--inside)!important}
 .me{display:block;width:calc(92*var(--p));height:auto;margin-bottom:calc(26*var(--p));overflow:visible}
+
+:is(.doodles .pen,.me,.hi svg){opacity:.88;mix-blend-mode:multiply}:is(.doodles .pen,.me,.hi svg) path:not([stroke-opacity]){stroke-opacity:.82} 
+:is(.doodles .pen,.me,.hi svg) path:nth-child(3n+2):not([stroke-opacity]){stroke-opacity:.68}
 @media(max-width:972px){.say{padding-top:12px}.me{width:84px;margin-bottom:22px}}
 @media(prefers-reduced-motion:no-preference){.play .me path{stroke-dasharray:1.02 2;animation:draw .4s cubic-bezier(.45,.1,.4,1) calc(3.2s + var(--n)*.08s) both}}
 
