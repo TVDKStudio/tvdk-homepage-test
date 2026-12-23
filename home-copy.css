@@ -11,7 +11,7 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
 
 :root{--air:clamp(84px,10vw,136px)}.logos{padding-top:var(--air);padding-bottom:calc(var(--air) - .1em)}.page .promise{padding-top:0} 
 @media(min-width:641px){.view{width:80%;margin-inline:auto}} 
-.view img{opacity:.5;transition:opacity .25s}.view li:hover img{opacity:1}
+.view ul{gap:clamp(56px,7.5vw,112px)}.view img{opacity:.5;transition:opacity .25s}.view li:hover img{opacity:1}
 
 
 .hero h1{font-size:calc(54*var(--p));line-height:1.1} 
@@ -177,3 +177,4 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
   .pen .bent .go .bend path+path{transition:stroke-dashoffset .25s ease-out 1.4s,opacity .01s 1.4s}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){.pen .bent .bend path{stroke-dashoffset:0;opacity:1;transition:none}}
+@media print{.hero *{opacity:1!important;transform:none!important}} 
