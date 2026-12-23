@@ -101,7 +101,7 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
 
 
 .menu,.panel{display:none}
-.hero h1,.hero nav>a:not(:first-child):not(.btn){color:var(--ink)}.hero .facts{color:var(--grey)} 
+.hero h1,.hero nav>a:not(:first-child):not(.btn){color:var(--ink)}.hero .facts{color:var(--grey)}.hero .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(14px,2.6vw,36px);margin-bottom:0;padding:0;list-style:none}.facts li{white-space:nowrap}.facts b{color:var(--ink);font-weight:400} 
 @media(max-width:640px){
   .hero{position:relative}
   .menu{display:flex;align-items:center;gap:10px;height:44px;margin:0 -8px 0 0;padding:0 8px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}
@@ -116,8 +116,6 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
 
 @media(max-width:640px){.page section:not(#contact) h2,.page .promise h2{font-size:clamp(26px,7.7vw,30px);line-height:1.12}}
 
-
-.facts span{white-space:nowrap}
 
 
 #work .shot::after{content:"";position:absolute;right:12px;bottom:12px;z-index:2;width:44px;height:44px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23171717' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 4px 14px #0f1a3324;transition:background-color .25s}
