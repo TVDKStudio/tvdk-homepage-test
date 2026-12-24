@@ -178,3 +178,8 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){.pen .bent .bend path{stroke-dashoffset:0;opacity:1;transition:none}}
 @media print{.hero *{opacity:1!important;transform:none!important}} 
+
+#work .shot:has(.soon)::after{display:none}
+#work .shot .soon{position:absolute;left:12px;top:12px;z-index:2;padding:6px 14px;border-radius:99px;background:#fff;color:var(--ink);font:400 14px/1.5 "Sk-Modernist",Arial,sans-serif;white-space:nowrap;box-shadow:0 4px 14px #0f1a3324}
+#work .track>li:hover .shot:has(.soon)>div,#work .track>li:hover .shot:has(.soon)::before{scale:1}
+@media(hover:hover) and (pointer:fine){#work .shot .soon{opacity:0;transition:opacity .25s}#work .track>li:hover .soon{opacity:1}}
