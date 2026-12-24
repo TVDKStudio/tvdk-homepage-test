@@ -71,6 +71,18 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
 .page #about>p{max-width:min(100%,820px);margin-top:20px;line-height:1.6;text-wrap:pretty}
 .page #about>.why{max-width:none;margin-top:clamp(56px,6vw,80px);font:400 clamp(23px,2.2vw,28px)/1.3 "The Seasons",Georgia,serif;text-wrap:balance}
 
+.page #about>.early{margin-top:28px;font-size:16px;line-height:1.5;color:var(--grey)}.early a{display:inline-block;padding:4px 0;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.early a:hover{color:var(--blue)}
+
+.snap{max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;text-align:center;overflow:visible}.snap img{display:block;width:min(92vw,900px,(100svh - 140px)*1.3766);height:auto;border:clamp(6px,.8vw,10px) solid #fff;border-radius:16px;background:#fff}
+.snap::backdrop{background:#171717cc}.snap button{min-height:44px;margin-top:16px;padding:0 24px;border:0;border-radius:60px;background:#fff;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}.page .snap button:focus-visible{outline-color:#fff}
+@media(prefers-reduced-motion:no-preference){.snap[open]{animation:snap .35s cubic-bezier(.2,.8,.2,1)}@keyframes snap{from{opacity:0;transform:translateY(14px) rotate(-1.5deg)}}}
+
+.early a{position:relative}.peek{display:none}
+@media(hover:hover){
+  .peek{display:block;position:absolute;z-index:3;left:50%;bottom:100%;width:320px;height:auto;margin-left:-160px;border:6px solid #fff;border-radius:14px;box-shadow:0 14px 34px -10px #0f1a3355;visibility:hidden;opacity:0;rotate:-3deg;transform-origin:50% 100%;transition:opacity .2s,visibility .2s}
+  .early a:is(:hover,:focus-visible):not(.shut) .peek{visibility:visible;opacity:1}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.peek{transform:translateY(12px) scale(.9) rotate(5deg);transition:opacity .2s,visibility .2s,transform .45s cubic-bezier(.2,.8,.2,1)}.early a:is(:hover,:focus-visible) .peek{transform:none}}
 
 .page .track .client{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:20px;font-size:16px;line-height:1.5;color:var(--grey)}
 .award{color:var(--blue);font-size:14px;line-height:24px}
