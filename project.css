@@ -80,3 +80,15 @@
 .big .page-in{position:relative;width:min(88%,860px);margin:0 auto}.big .page-in img{width:100%;border-radius:clamp(8px,1vw,14px);box-shadow:0 14px 40px -12px #0f1a3340}
 .phone img[src$="phone.jpg"]{width:min(62%,250px);border-radius:28px;box-shadow:0 0 0 6px #fff,0 14px 40px -8px #0f1a3340}
 @media(max-width:860px){.asks,.intro dl.two{grid-template-columns:minmax(0,1fr)}}
+
+
+.asks .words p{margin-top:20px}.opens li{color:var(--grey)}.page .asks li b{color:var(--ink);font-weight:400}
+.old.three{grid-template-columns:repeat(3,1fr)}.old.three img{aspect-ratio:auto}
+.page .asks.after{padding-top:var(--room)}
+.mobile+.next a{border-top:0}
+.parts{display:flex;justify-content:center;align-items:center;gap:clamp(16px,4vw,56px);padding:clamp(24px,4vw,56px);border-radius:clamp(10px,1.3vw,18px);background:#f1e9de}
+.case .parts img{flex:0 1 auto;min-width:0;border-radius:clamp(10px,1.3vw,18px);box-shadow:0 14px 40px -12px #0f1a3340}
+.parts img:first-child{width:28%;max-width:170px}.parts img+img{width:58%;max-width:340px}
+.page .learned{grid-template-columns:var(--side) var(--main);align-items:start}.page .learned .words{max-width:34em}.page .learned .words p{margin:6px 0 0;color:var(--ink);font-size:clamp(18px,1.7vw,22px)}
+@media(max-width:860px){.page .learned{grid-template-columns:minmax(0,1fr)}.page .learned .words{order:0}}
+@media(max-width:640px){.old.three{grid-template-columns:1fr}}
