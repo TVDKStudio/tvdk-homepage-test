@@ -79,6 +79,7 @@
 .asks{display:grid;grid-template-columns:var(--side) var(--main);gap:var(--gap);align-items:start}.page .asks{padding-top:0}
 .asks ul{margin:0;padding:0;list-style:none}.asks li{padding:16px 0;border-bottom:1px solid #14248f33;font-size:clamp(18px,1.6vw,20px);line-height:1.45}.asks li:first-child{padding-top:8px}
 .big .page-in{position:relative;width:min(88%,860px);margin:0 auto}.big .page-in img{width:100%;border-radius:clamp(8px,1vw,14px);box-shadow:0 14px 40px -12px #0f1a3340}
+.big .page-in:has(iframe){width:min(88%,860px,(100svh - 144px)*1280/890)}.page-in iframe{display:block;width:100%;aspect-ratio:1280/890;border:0;border-radius:clamp(8px,1vw,14px);background:#fff;box-shadow:0 14px 40px -12px #0f1a3340} 
 .phone img[src$="phone.jpg"]{width:min(62%,250px);border-radius:28px;box-shadow:0 0 0 6px #fff,0 14px 40px -8px #0f1a3340}
 @media(max-width:860px){.asks,.intro dl.two{grid-template-columns:minmax(0,1fr)}}
 
