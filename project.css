@@ -94,3 +94,13 @@
 .page .learned{grid-template-columns:var(--side) var(--main);align-items:start}.page .learned .words{max-width:34em}.page .learned .words p{margin:6px 0 0;color:var(--ink);font-size:clamp(18px,1.7vw,22px)}
 @media(max-width:860px){.page .learned{grid-template-columns:minmax(0,1fr)}.page .learned .words{order:0}}
 @media(max-width:640px){.old.three{grid-template-columns:1fr}}
+.board .wall{--pen:#14248f;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:clamp(24px,3vw,40px) clamp(10px,1.6vw,22px) clamp(48px,4.6vw,64px);border-radius:clamp(10px,1.3vw,18px);background:#f4f6fd;color:var(--pen);font-family:"Nothing You Could Do",cursive}
+.board .moment{display:grid;justify-items:center;align-content:start}
+.board svg{overflow:visible;fill:none;stroke:var(--pen);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.board svg path{vector-effect:non-scaling-stroke;opacity:.82}
+.board .line{width:100%;height:20px}.board .doodle{width:44px;height:40px;margin-top:16px}.board b{margin:6px 0 16px;font-size:clamp(17px,1.5vw,21px);font-weight:400;line-height:1.3}
+.board .note{position:relative;display:grid;place-items:center;width:min(86%,150px);aspect-ratio:1;margin:0;padding:8%;font-size:clamp(15px,1.25vw,17px);line-height:1.4;text-align:center;text-wrap:balance;color:#141d52;box-shadow:0 1px 1px #0f1a3314,0 12px 18px -10px #0f1a3338;border-radius:2px 2px 16px 2px/2px 2px 5px 2px;rotate:-2.5deg}
+.board .pink{background:#ffd3e6}.board .green{background:#d3ecb4}.board .blue{background:#c6dbff}.board .idea{background:#ffe784}
+.board .moment:nth-child(even) .note{rotate:2deg}.board .moment .idea{rotate:2.5deg}.board .moment:nth-child(even) .idea{rotate:-1.5deg}
+.board .leads{width:34px;height:38px;margin:12px 0}
+.board .ring{position:absolute;inset:-9% -10%;width:120%;height:118%;stroke:#e2572b;stroke-width:2.5}.board em{position:absolute;top:calc(100% + 16px);left:50%;width:max-content;translate:-50%;font-style:normal;color:#b8401a}
+@media(max-width:620px){.board .wall{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}}
