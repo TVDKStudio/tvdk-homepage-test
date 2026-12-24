@@ -207,3 +207,6 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
 .hint [role=tooltip]::after{content:"";position:absolute;inset:100% 0 auto;height:8px} 
 .hint:is(:hover,:focus-within):not(.shut) [role=tooltip]{visibility:visible;opacity:1}
 @media(max-width:640px){.hero .facts{position:relative}.hint{position:static}} 
+
+
+.hero .btn,.page #contact .main{letter-spacing:.02em;word-spacing:.05em}
