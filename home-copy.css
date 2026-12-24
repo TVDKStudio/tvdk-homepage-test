@@ -199,3 +199,11 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
 #work .shot .soon{position:absolute;left:12px;top:12px;z-index:2;padding:6px 14px;border-radius:99px;background:#fff;color:var(--ink);font:400 14px/1.5 "Sk-Modernist",Arial,sans-serif;white-space:nowrap;box-shadow:0 4px 14px #0f1a3324}
 #work .track>li:hover .shot:has(.soon)>div,#work .track>li:hover .shot:has(.soon)::before{scale:1}
 @media(hover:hover) and (pointer:fine){#work .shot .soon{opacity:0;transition:opacity .25s}#work .track>li:hover .soon{opacity:1}}
+
+
+.hero .facts{align-items:baseline}.hint{position:relative}.hint button{margin:0;padding:3px 0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;word-spacing:inherit;cursor:help}.hint button span{text-decoration:underline dotted 1px;text-underline-offset:5px}
+.hint button:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:6px}
+.hint [role=tooltip]{position:absolute;z-index:4;left:50%;bottom:calc(100% + 6px);width:max-content;translate:-50%;padding:9px 14px;border-radius:10px;background:var(--ink);color:#fff;font-size:15px;line-height:1.4;visibility:hidden;opacity:0;transition:opacity .18s,visibility .18s}
+.hint [role=tooltip]::after{content:"";position:absolute;inset:100% 0 auto;height:8px} 
+.hint:is(:hover,:focus-within):not(.shut) [role=tooltip]{visibility:visible;opacity:1}
+@media(max-width:640px){.hero .facts{position:relative}.hint{position:static}} 

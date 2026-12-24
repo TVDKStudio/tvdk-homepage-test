@@ -1,4 +1,8 @@
 {
+  const hint = document.querySelector('.hint');
+  if (hint) { addEventListener('keydown', e => { if (e.key === 'Escape') hint.classList.add('shut'); }); ['pointerenter', 'focusout'].forEach(n => hint.addEventListener(n, () => hint.classList.remove('shut'))); }
+}
+{
   const link = document.querySelector('.early a');
   if (link) { addEventListener('keydown', e => { if (e.key === 'Escape') link.classList.add('shut'); }); ['pointerenter', 'blur'].forEach(n => link.addEventListener(n, () => link.classList.remove('shut'))); }
   if (link && window.HTMLDialogElement) link.addEventListener('click', e => {
