@@ -26,8 +26,8 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
 
 .hero{isolation:isolate;--glow:#cadaf7}
 .glow{position:absolute;z-index:-1;inset:0;pointer-events:none;--down:linear-gradient(#000 30%,#000b 55%,#0004 80%,#0000);-webkit-mask:var(--down);mask:var(--down);
-  background:radial-gradient(120% 105% at 78% 0,var(--glow) 12%,color-mix(in srgb,var(--glow) 55%,#0000) 48%,#0000 92%)}
-.glow::after{content:"";position:absolute;inset:0;background:url(assets/grain.png) 0 0/100px;opacity:.4}
+  background:linear-gradient(#fff3,#fff3),radial-gradient(120% 105% at 78% 0,var(--glow) 12%,color-mix(in srgb,var(--glow) 55%,#0000) 48%,#0000 92%)}
+.glow::after{content:"";position:absolute;inset:0;background:url(assets/grain.png) 0 0/100px;opacity:.32} 
 @media(prefers-reduced-motion:no-preference){.play .glow{animation:glow 1.6s ease-out 2.2s both}}@keyframes glow{from{opacity:0}}
 .hero{--inside:16px;--between:clamp(36px,3.6vw,52px)}
 
