@@ -148,6 +148,10 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
   .page .promise .lead-in{margin:12px 0 44px}
 }
 
+.two .line{position:relative;display:block;width:fit-content}.turns .cut{left:0;top:calc(.67em - 2px);width:calc(100% + 3px);height:8px}
+.page .turns .two .long{top:calc(1.92em - 8.5px)}.page .turns .two .tip{top:calc(1.92em - 12.7px)}
+@media(min-width:761px){.page .turns .two{top:-.625em}.page .turns .ask{font-size:clamp(16px,2.2vw,29px)}} 
+
 @media(max-width:640px){.page section.promise:not(#contact) h2{font-size:clamp(26px,8.4vw,40px);white-space:nowrap}.promise h2 br{display:none}}
 
 
