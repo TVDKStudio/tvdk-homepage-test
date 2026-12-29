@@ -26,5 +26,5 @@
   view.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; drag = [e.clientX, view.scrollLeft]; view.setPointerCapture(e.pointerId); view.classList.add('drag'); });
   view.addEventListener('pointermove', e => { if (drag) view.scrollLeft = drag[1] + drag[0] - e.clientX; }); ['pointerup', 'pointercancel'].forEach(n => view.addEventListener(n, () => { drag = null; view.classList.remove('drag'); }));
 
-  document.querySelectorAll('a:not(.open)').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
 }
