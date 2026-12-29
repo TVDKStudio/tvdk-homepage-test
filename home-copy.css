@@ -11,7 +11,8 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
 
 :root{--air:clamp(84px,10vw,136px)}.logos{padding-top:var(--air);padding-bottom:calc(var(--air) - .1em)}.page .promise{padding-top:0} 
 @media(min-width:641px){.view{width:80%;margin-inline:auto}} 
-.view ul{gap:clamp(56px,7.5vw,112px)}.view img{opacity:.5;transition:opacity .25s}.view li:hover img{opacity:1}
+.view ul{gap:clamp(56px,7.5vw,112px);padding-left:var(--fade)} 
+.view img{opacity:.5;transition:opacity .25s}.view li:hover img{opacity:1}
 
 
 .hero h1{font-size:calc(54*var(--p));line-height:1.1} 
@@ -41,7 +42,7 @@ body{background:#fff linear-gradient(var(--top),#fff) 0 0/100% var(--fade-to) no
 @media(prefers-reduced-motion:no-preference){.play .me path{stroke-dasharray:1.02 2;animation:draw .4s cubic-bezier(.45,.1,.4,1) calc(3.2s + var(--n)*.08s) both}}
 
 
-@media(max-width:640px){
+@media(max-width:972px){
   .doodles .d-conversation,.doodles .d-card{grid-area:1/1}.doodles .d-click,.doodles .d-controls{grid-area:1/2}
   .doodles .d-card,.doodles .d-controls{visibility:hidden}.doodles .d-card{width:calc(150*var(--p))}.doodles .d-controls{width:calc(140*var(--p))}
 }

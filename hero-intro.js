@@ -30,6 +30,23 @@ if (root.classList.contains('intro')) {
     ctx.restore();
   }
   const lift = (w, h, r) => { ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, Math.min(r, w / 2, h / 2)); ctx.fill(); ctx.restore(); };
+  const STROKES = [ // half the width of the stroke, then its middle line, in the units of the logo
+    [62, [1396, 690], [1815, 690]], [60, [1605, 730], [1605, 902]], [70, [1915, 628], [2088, 900]], [72, [2090, 890], [2262, 628]],
+    [58, [2442, 634], [2442, 896]], [64, [2440, 688], [2640, 688], [2700, 694], [2745, 710], [2775, 738], [2785, 768], [2776, 800], [2750, 826], [2705, 845], [2640, 852], [2440, 852]], [60, [2995, 636], [2995, 900]], [74, [3290, 636], [3085, 772]], [74, [3090, 730], [3318, 905]]];
+  let scrawled = false;
+  function scrawl(svg) {
+    if (scrawled) return; scrawled = true; const TIME = 1500, NS = 'http://www.w3.org/2000/svg', PEN = 64, mask = document.createElementNS(NS, 'mask'), logo = svg.querySelector('path');
+    mask.id = 'scrawl'; mask.setAttribute('maskUnits', 'userSpaceOnUse'); [['x', 1370], ['y', 600], ['width', 2020], ['height', 334]].forEach(a => mask.setAttribute(...a));
+    const lines = STROKES.map(([half, ...pts], s) => { const out = []; let side = 1, left = 0;
+      for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / l, uy = (b[1] - a[1]) / l;
+        for (; left <= l; left += 17) { const h = half + nz(s * 50 + out.length) * 7, o = side * h, k = left + side * 9; out.push([a[0] + ux * k - uy * o, a[1] + uy * k + ux * o]); side = -side; } left -= l; }
+      return { out, long: out.length }; });
+    const all = lines.reduce((n, l) => n + l.long, 0); let from = 0, last;
+    lines.forEach(({ out, long }) => { const e = document.createElementNS(NS, 'path'), time = long / all * TIME;
+      Object.entries({ d: 'M' + out.map(q => q.map(v => v.toFixed(0)).join(' ')).join('L'), fill: 'none', stroke: '#fff', 'stroke-width': PEN, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', pathLength: 1 }).forEach(a => e.setAttribute(...a)); e.style.strokeDasharray = '1.02 2'; mask.append(e);
+      last = e.animate([{ strokeDashoffset: 1.02, opacity: 0 }, { opacity: 1, offset: .02 }, { strokeDashoffset: 0, opacity: 1 }], { duration: time, delay: from, fill: 'both', easing: 'linear' }); from += time; });
+    svg.prepend(mask); logo.setAttribute('mask', 'url(#scrawl)'); const done = () => { logo.removeAttribute('mask'); mask.remove(); }; last.finished.then(done, done);
+  }
   const DRAW = .9, PLAY = 4.4, RUSH = 7;
   const S = { gather: [0, .13], menu: [.07, .34], frame: [.11, .37], colour: [.35, .48], text: [.44, .58], logos: [.56, .76], click: [.54, .76], fly: [.76, .93] };
   const DRAWN = [[.46, .70], [.50, .80], [.56, .86], [.91, 1]];
@@ -99,7 +116,7 @@ if (root.classList.contains('intro')) {
     const clean = 1 - clamp((snap - .9) / .1); if (clean > 0) { const q = R.head, w = q.w * zoom * .94, h = q.h * zoom * .74, cy = q.y + q.h / 2 + lift0 * (1 - snap); ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.globalAlpha = clean; ctx.shadowColor = '#000'; ctx.shadowBlur = 26 * dpr; for (let i = 0; i < 2; i++) { ctx.beginPath(); ctx.roundRect(W / 2 - w / 2, cy - h / 2, w, h, 20); ctx.fill(); } ctx.restore(); }
     if (burger) burger.style.opacity = Math.max(navNow, io(at(p, S.menu, .7, 1)));
     NAV.forEach((e, i) => {
-      const q = M[i]; if (!q.w) return; if (i === 0) { const k = Math.max(navNow, io(at(p, S.menu, .7, 1))); e.style.opacity = k ? 1 : 0; e.style.clipPath = k < 1 ? `inset(-20% ${(1 - k) * 100}% -20% 0)` : 'none'; return; }
+      const q = M[i]; if (!q.w) return; if (i === 0) { const k = Math.max(navNow, at(p, S.menu, .5, 1)); e.style.opacity = k ? 1 : 0; if (k && !navNow) scrawl(e.querySelector('svg')); return; }
       const go = e.matches('.btn'), [fx, fy, rot] = MENU[i - 1][wide ? 0 : 1], s = Math.max(navNow, io(at(p, S.menu, i * .07, .72 + i * .07))), l = 1 - s, sd = 1200 + i * 83, come = clamp(born * 2.2 - i * .16);
       const cx = q.x + q.w / 2, cy = q.y + q.h / 2, z = 1 + (wide ? 1.5 * unit - .72 : .16) * l, dx = (W / 2 + fx * W / 2 * spread - cx) * l + (Math.sin(t * .8 + i * 2.1) * 3 - px * 16) * l, dy = (H / 2 + 8 + fy * H / 2 - cy) * l + (Math.cos(t * .7 + i * 1.6) * 4 - py * 12) * l, r = (rot + Math.sin(t * .6 + i)) * l;
       const real = go ? Math.max(navNow, solid) : clamp((s - .88) / .12);

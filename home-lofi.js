@@ -9,5 +9,17 @@
     const go = d => { const x = track.scrollLeft, to = d > 0 ? cards.find(c => left(c) > x + 4) : cards.findLast(c => left(c) < x - 4); if (to) track.scrollTo({ left: left(to), behavior: calm }); };
     back.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1)); track.addEventListener('scroll', look, { passive: true }); new ResizeObserver(look).observe(track);
   });
-  document.querySelectorAll('a[href^="#"]').forEach(a => { const to = a.hash.length > 1 && document.querySelector(a.hash); if (to) a.addEventListener('click', () => { to.scrollIntoView({ behavior: calm }); to.focus({ preventScroll: true }); }); });
+  const GLIDE = 1200; let gliding = 0;
+  const halt = () => { cancelAnimationFrame(gliding); gliding = 0; };
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(n => addEventListener(n, halt, { passive: true }));
+  const glide = to => {
+    halt(); const end = () => Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, to.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(to).scrollMarginTop) || 0)));
+    if (calm === 'auto') return scrollTo({ top: end(), behavior: 'instant' });
+    const from = scrollY, start = performance.now();
+    const step = now => { const k = Math.min(1, Math.max(0, (now - start) / GLIDE)), e = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2; scrollTo({ top: from + (end() - from) * e, behavior: 'instant' }); gliding = k < 1 ? requestAnimationFrame(step) : 0; };
+    gliding = requestAnimationFrame(step);
+  };
+  document.querySelectorAll('a[href^="#"]').forEach(a => { const to = a.hash.length > 1 && document.querySelector(a.hash); if (to) a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); /* or the browser jumps there at once */ if (location.hash !== a.hash) history.pushState(null, '', a.hash); to.focus({ preventScroll: true }); glide(to);
+  }); });
 }

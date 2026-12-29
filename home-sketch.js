@@ -10,12 +10,13 @@
   }
   const SPEED = 26;
   const view = document.getElementById('view'), list = view.firstElementChild, clients = [...list.children];
-  let off = 0, before = 0, on = 0, over = false, busy = 0, seen = false, drag = null;
+  let off = 0, before = 0, on = 0, over = false, busy = performance.now() + 3000, seen = false, drag = null;
   if (!still) {
     clients.forEach(c => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); d.querySelector('img').alt = ''; list.append(d); });
     const glide = now => { on = 0; if (!seen) return; const dt = Math.min(.05, (now - before) / 1000); before = now;
+      if (hero.querySelector('.sheet')) busy = now + 3000;
       if (Math.abs(view.scrollLeft - off) > 2) off = view.scrollLeft;
-      if (!over && !drag && now > busy) { off += dt * SPEED; const loop = list.children[clients.length].offsetLeft - list.children[0].offsetLeft; if (off >= loop) off -= loop; view.scrollLeft = off; }
+      if (!over && !drag && now > busy) { off += dt * SPEED; const loop = list.children[clients.length].offsetLeft - list.children[0].offsetLeft; if (off >= loop + parseFloat(getComputedStyle(list).paddingLeft)) off -= loop; /* past the empty start, so nobody sees the seam */ view.scrollLeft = off; }
       on = requestAnimationFrame(glide); };
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !on) { before = performance.now(); on = requestAnimationFrame(glide); } }).observe(view);
   }
